@@ -205,6 +205,7 @@
       id: recipe.id,
       title: recipe.title,
       emoji: recipe.emoji || "🍽️",
+      image: recipe.image || "",
       description: recipe.description || "",
       prepTime: recipe.prepTime || 0,
       cookTime: recipe.cookTime || 0,

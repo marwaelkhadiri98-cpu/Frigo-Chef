@@ -7,9 +7,10 @@ Tout fonctionne dans le navigateur : pas de framework JavaScript, pas de backend
 ## Stack
 
 - HTML5
-- CSS3 (`css/style.css` pour la couleur, les ombres et les cartes)
-- [Bootstrap 5.3](https://getbootstrap.com/) (CSS et bundle JS via CDN) : grille, navbar, cartes, badges, boutons, formulaires, switch, modal et toast
+- CSS3 (`css/style.css` : palette ivoire / vert forêt / sauge, cartes, animations)
+- [Bootstrap 5.3](https://getbootstrap.com/) (CSS et bundle JS via CDN) : grille, navbar, boutons, formulaires, switch, modal et toast
 - [Bootstrap Icons](https://icons.getbootstrap.com/) via CDN
+- [Google Fonts](https://fonts.google.com/) : Fraunces (titres) et Manrope (texte)
 - JavaScript vanilla (ES6+)
 
 ## Fonctionnalités
@@ -18,12 +19,15 @@ Tout fonctionne dans le navigateur : pas de framework JavaScript, pas de backend
 - Suggestions cliquables (œufs, tomates, pâtes, riz, poulet, etc.)
 - Normalisation : minuscules, accents, espaces, singulier/pluriel simple, synonymes (`pâtes` / spaghetti, `pommes de terre` / patates) et familles (un parmesan compte comme du fromage, la crème peut remplacer le lait)
 - Score de correspondance et badges : `100 % prêt`, `Il manque 1 ingrédient`, etc.
-- Grille responsive de cartes, avec le détail des étapes dans une modale Bootstrap
+- Grille responsive de cartes illustrées, avec le détail des étapes dans une modale Bootstrap
+- Recherche instantanée (titre, description, tags et ingrédients) avec état de chargement et état vide
 - Filtres : tous, express (moins de 15 minutes), végétarien, plat principal, petit-déjeuner / snack
-- Interrupteur « Uniquement faisables sans courses »
+- Interrupteur « Sans courses » et « Mode créatif »
 - Mode combinaison / créatif : omelette, poêlée, bowl, gratin express ou salade composée
 - Recette aléatoire parmi les résultats affichés
-- Favoris enregistrés dans `localStorage`, avec un toast de confirmation
+- Frigo et favoris enregistrés dans `localStorage` (`frigochef.pantry.v1`, `frigochef.favorites.v1`), sans compte
+- Navigation collante avec état actif, menu mobile, animations discrètes et respect de `prefers-reduced-motion`
+- Photos distantes Unsplash avec repli emoji si l’image ne charge pas
 
 ## Structure
 
@@ -38,7 +42,7 @@ README.md
 
 ## Lancer le projet
 
-Une connexion internet est nécessaire la première fois pour charger Bootstrap depuis le CDN.
+Une connexion internet est nécessaire pour Bootstrap, les polices et les photos (un repli emoji s’affiche si une image ne charge pas).
 
 Ouvrez `index.html` dans un navigateur, ou servez le dossier :
 
