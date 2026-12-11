@@ -1,14 +1,3 @@
-/**
- * Frigo Chef — base locale de recettes.
- * Les noms d'ingrédients sont en français courant : le moteur les normalise
- * (minuscules, accents, pluriel) avant de les comparer au frigo.
- *
- * tags :
- * - vegetarien : aucun ingrédient requis n'est carné ni poisson
- * - plat : plat principal
- * - petit-dej : petit-déjeuner ou encas
- * Le filtre « Express » se base sur prepTime + cookTime <= 15, pas sur un tag.
- */
 (function () {
   const recipes = [
     {
@@ -480,11 +469,6 @@
       ]
     }
   ];
-
-  /**
-   * Photographies culinaires (Unsplash). Une image est purement décorative :
-   * l'emoji de la recette sert de repli si le réseau est indisponible.
-   */
   const recipeImages = {
     "omelette-herbes": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
     "oeufs-brouilles": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80",

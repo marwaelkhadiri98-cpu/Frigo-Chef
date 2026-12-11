@@ -1,7 +1,3 @@
-/**
- * Frigo Chef — interface : frigo, recherche, filtres, cartes, modale et favoris.
- * Le frigo et les favoris sont enregistrés dans localStorage, sur cet appareil uniquement.
- */
 (function () {
   "use strict";
 
@@ -77,9 +73,6 @@
   const els = {};
   let searchTimer = null;
 
-  /* ------------------------------------------------------------------ */
-  /* Utilitaires                                                         */
-  /* ------------------------------------------------------------------ */
 
   function escapeHtml(value) {
     return String(value)
@@ -343,10 +336,6 @@
     return html;
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Rendu du frigo                                                      */
-  /* ------------------------------------------------------------------ */
-
   function renderQuick() {
     const quick = window.FRIGO_QUICK || [];
     els.quickList.innerHTML = quick.map(function (label) {
@@ -403,10 +392,6 @@
       state.lookup.set(model.id, model);
     });
   }
-
-  /* ------------------------------------------------------------------ */
-  /* Rendu des résultats et des favoris                                  */
-  /* ------------------------------------------------------------------ */
 
   function renderResults() {
     const generated = window.FrigoGenerator.generate(state.pantry, {
@@ -582,11 +567,6 @@
     syncFilterButtons();
     render();
   }
-
-  /* ------------------------------------------------------------------ */
-  /* Frigo : ajout, retrait, persistance                                 */
-  /* ------------------------------------------------------------------ */
-
   function addIngredient(raw) {
     const label = prettify(raw);
     const key = window.FrigoGenerator.normalizeIngredient(label);
@@ -688,11 +668,6 @@
       renderResults();
     }, 220);
   }
-
-  /* ------------------------------------------------------------------ */
-  /* Favoris, notifications et modale                                    */
-  /* ------------------------------------------------------------------ */
-
   function showToast(message, added) {
     els.toastBody.textContent = message;
     els.toast.classList.toggle("text-bg-success", added);
@@ -814,10 +789,6 @@
       window.setTimeout(function () { card.classList.remove("recipe-card--pulse"); }, 1400);
     }
   }
-
-  /* ------------------------------------------------------------------ */
-  /* Navigation, interactions et initialisation                          */
-  /* ------------------------------------------------------------------ */
 
   function closeMobileNav() {
     const collapse = document.getElementById("mainNav");
